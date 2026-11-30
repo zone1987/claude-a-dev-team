@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.3 (2026-11-30)
+
+### Changed
+
+- `shopware-migrator` takes its inventory of removed `sw-*` components, `$tc`, deprecated props, blocks and
+  methods from `sw-check`, and verifies with it that no migration finding is left.
+
 ## 2.0.2 (2026-10-14)
 
 ### Changed

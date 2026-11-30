@@ -30,6 +30,8 @@ You keep Shopware plugins correct and in line with the conventions.
    codes, strict types, schema changes through migrations (destructive kept apart from non-destructive).
 2. **Run the tools** (`sw-analysis` for the configuration): `composer gate`, one command covering the fixers, PHPStan `max`, style,
    the Rector dry run, the phpat architecture rules and Stylelint. Nothing is run beside it.
+   Then the Skill tool with **"sw-check"** on the plugin: missing snippets, unregistered CMS elements, removed
+   `sw-*` components, `$tc`, unknown services and parameters, Twig and PHP type errors, as a compact digest.
    Report findings by priority.
 3. **Check against the rule book and the ADRs**: compare the patterns with `PLUGIN-RULES.md` and the chapter that fits, and with the core ADRs in `sw-guidelines`. Examples: autoload associations, plain SQL versus
    the DAL, the payment flow.

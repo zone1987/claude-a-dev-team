@@ -27,10 +27,11 @@ Part of the marketplace **[claude-a-dev-team](../../README.md)**. The knowledge 
 /plugin install shopware-quality@claude-a-dev-team
 ```
 
-## Skills (3)
+## Skills (4)
 
 | Skill | Description |
 |---|---|
+| `sw-check` | Compact Shopware diagnostics via `shopware-lsp check` on plugin source only: admin `mt-*` migration, `$tc`, snippets, CMS elements, DI, Twig, PHP types. Digest of about 60 lines, false positives filtered |
 | `sw-analysis` | Shopware static analysis: PHPStan at `level: max`, php-cs-fixer, Rector, and phpat for architecture rules — all behind `composer gate`. Use when configuring or fixing Shopware static analysis |
 | `sw-guidelines` | Shopware coding guidelines: code structure, domain exceptions, extendability rules, ADR knowledge, documentation guidelines. Use when reviewing Shopware code against the platform's own conventions |
 | `sw-release` | Shopware release hygiene: README and changelog conventions, and the knowledge-sync process for keeping distilled documentation current. Use when preparing a Shopware plugin release |

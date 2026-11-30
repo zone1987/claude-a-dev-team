@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.2.0 (2026-11-30)
+
+### Added
+
+- **`sw-check` skill**: compact Shopware diagnostics on top of `shopware-lsp check`. Checks plugin source only
+  (`vendor`, `node_modules`, `public`, `dist`, `build` are pruned), drops confirmed false positives and prints a
+  digest grouped by rule code. A full shop with 13 extensions costs about 6 KB of output instead of 1.1 MB of raw
+  diagnostics. Covers admin `sw-*` to `mt-*` migrations, deprecated `$tc`, missing admin and storefront snippets,
+  unregistered CMS elements, unknown `Shopware.Context` members, Criteria ID filters, N+1 repository calls,
+  internal method calls, services and parameters, Twig deprecations and PHP type errors.
+  References: `BINARY.md` (install, cache, cost) and `RULE-CODES.md` (codes, fixes, filtered false positives).
+
+### Changed
+
+- `shopware-reviewer` runs `sw-check` after `composer gate`.
+
 ## 2.1.0 (2026-10-14)
 
 ### Added

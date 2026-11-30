@@ -34,6 +34,9 @@ The rules live there and only there. This file does not repeat them, so it canno
 
 ## How to work
 1. **Where it stands**: the current target version from `composer.json` (`conflict`), the APIs in use, the admin and storefront stack.
+   Call the Skill tool with **"sw-check"** (plugin: `shopware-quality`) for the inventory: `admin.twig.migration.*`,
+   `admin.component.deprecated*`, `admin.vue-i18n.tc-deprecated`, `php.deprecated` and
+   `symfony.services_xml.deprecated` list every site to convert, with file and line.
 2. **Plan against `UPGRADE-6.x.md`**: list the breaking changes; go one version at a time, never skipping a major.
 3. **Automate first**: `composer rector` (dry run) and `composer rector:fix` with the Shopware set of the
    version the plugin is released for — never the next major's set, which the `conflict` block excludes.
@@ -45,7 +48,7 @@ The rules live there and only there. This file does not repeat them, so it canno
    the finding is in the gate, so it is known, and not writing it down means finding it again next
    time. The file describes what will have to be done; it is not an implementation — no code for the
    next major. → `sw-upgrade` → `DEPRECATION-HANDLING.md`
-6. **Verify**: **`composer gate`**, the build via `shopware-cli`, and the tests
+6. **Verify**: **`composer gate`**, `sw-check` without migration findings left, the build via `shopware-cli`, and the tests
    (`shopware-testing:shopware-tester`). Done means the gate is green, not that the code runs.
 
 Only changes you can evidence against the UPGRADE docs or the code — never guess. For a large break, take the steps

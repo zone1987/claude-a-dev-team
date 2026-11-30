@@ -448,7 +448,7 @@
       "name": "shopware-core",
       "source": "./plugins/shopware-core",
       "description": "Shopware 6.7 plugin fundamentals: plugin base and lifecycle, dependency injection, service decoration and tags, event subscribers with the full event catalogue, CLI commands, system config, logging — 3 domain skills.",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "author": {
         "name": "zone1987",
         "url": "https://github.com/zone1987"
@@ -594,7 +594,7 @@
       "name": "shopware-migration",
       "source": "./plugins/shopware-migration",
       "description": "Shopware plugin upgrades: the 6.6 to 6.7 to 6.8 path, release notes, deprecation handling, PHP migration patterns, and the three administration migrations (Meteor, Vite, Pinia) — 2 domain skills.",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "author": {
         "name": "zone1987",
         "url": "https://github.com/zone1987"
@@ -613,8 +613,8 @@
     {
       "name": "shopware-quality",
       "source": "./plugins/shopware-quality",
-      "description": "Shopware code quality: the platform's coding guidelines, domain exceptions, extendability rules and ADRs, plus PHPStan, ECS, Deptrac and Rector configuration — 3 domain skills.",
-      "version": "2.1.0",
+      "description": "Shopware code quality: the platform's coding guidelines, domain exceptions, extendability rules and ADRs, PHPStan, ECS, Deptrac and Rector configuration, and compact shopware-lsp diagnostics (4 skills).",
+      "version": "2.2.0",
       "author": {
         "name": "zone1987",
         "url": "https://github.com/zone1987"
@@ -628,7 +628,8 @@
       "skills": [
         "./skills/sw-analysis",
         "./skills/sw-guidelines",
-        "./skills/sw-release"
+        "./skills/sw-release",
+        "./skills/sw-check"
       ]
     },
     {

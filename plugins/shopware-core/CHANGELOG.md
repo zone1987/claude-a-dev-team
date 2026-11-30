@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1 (2026-11-30)
+
+### Changed
+
+- `shopware-dev` runs `sw-check` (plugin `shopware-quality`) after `composer gate` and routes its findings to the
+  owning specialist; the routing table lists the new skill.
+
 ## 2.2.0 (2026-10-14)
 
 ### Added

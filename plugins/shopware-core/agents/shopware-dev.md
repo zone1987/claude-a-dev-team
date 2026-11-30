@@ -63,14 +63,14 @@ not enabled provides no agent, and delegating to it fails silently.
 | App system: manifest, webhooks, app SDKs | `shopware-apps` | `shopware-apps:shopware-app-dev` | `sw-app-manifest`, `sw-app-sdk` | `/sw-app-create` |
 | Version upgrades, Meteor/Vite/Pinia migration, deprecations | `shopware-migration` | `shopware-migration:shopware-migrator` | `sw-admin`, `sw-upgrade` | `/sw-migrate-component` |
 | Consuming the Admin, Store and Sync APIs | `shopware-api` | `shopware-api:shopware-api-expert`<br>`shopware-api:shopware-api-mapper` | `sw-admin`, `sw-shared`, `sw-store` | `/sw-api-map` |
-| Code review, static analysis, guidelines, changelog | `shopware-quality` | `shopware-quality:shopware-librarian`<br>`shopware-quality:shopware-reviewer` | `sw-analysis`, `sw-guidelines`, `sw-release` | `/sw-changelog`, `/sw-readme`, `/sw-sync` |
+| Code review, static analysis, guidelines, changelog | `shopware-quality` | `shopware-quality:shopware-librarian`<br>`shopware-quality:shopware-reviewer` | `sw-analysis`, `sw-check`, `sw-guidelines`, `sw-release` | `/sw-changelog`, `/sw-readme`, `/sw-sync` |
 | Hosting, deployment, PaaS, shopware-cli, troubleshooting | `shopware-devops` | `shopware-devops:shopware-devops` | `sw-cli`, `sw-hosting`, `sw-paas`, `sw-support`, `sw-tooling` | — |
 | B2B, subscriptions, advanced search, migration assistant | `shopware-commercial` | `shopware-commercial:shopware-commercial-dev` | `sw-b2b`, `sw-features`, `sw-migration`, `sw-sales` | — |
 | How Shopware works, architecture, no code | `shopware-concepts` | `shopware-concepts:shopware-concepts` | `sw-concept-architecture`, `sw-concept-domain` | — |
 | Headless storefront: api-client, composables, Nuxt | `shopware-frontends` | `shopware-frontends:shopware-frontends-dev` | `sw-building`, `sw-client`, `sw-practice` | — |
 | Operating the administration, not developing against it | `shopware-merchant` | `shopware-merchant:shopware-merchant-guide` | `sw-merchant-catalog`, `sw-merchant-cloud`, `sw-merchant-commercial`, `sw-merchant-content`, `sw-merchant-customers`, `sw-merchant-general`, `sw-merchant-insider`, `sw-merchant-marketing`, `sw-merchant-migration`, `sw-merchant-orders`, `sw-merchant-sales`, `sw-merchant-services`, `sw-merchant-settings`, `sw-merchant-spatial`, `sw-merchant-tutorials`, `sw-merchant-update` | — |
 
-*17 plugins, 27 agents, 71 skills, 34 commands. Regenerate with `scripts/build_routing_table.py`.*
+*17 plugins, 27 agents, 72 skills, 34 commands. Regenerate with `scripts/build_routing_table.py`.*
 
 <!-- routing-table:end -->
 
@@ -101,7 +101,7 @@ belongs elsewhere:
 | Registering a CMS block or element | `shopware-cms` |
 | A Store API route | `shopware-framework` |
 | Build, deployment, `shopware-cli` | `shopware-devops` |
-| Code review, static analysis, changelog | `shopware-quality` |
+| Code review, static analysis, `sw-check` diagnostics, changelog | `shopware-quality` |
 
 So: let the location raise the odds, let the task settle it. When the two disagree, "write a
 Playwright test" inside a theme, **the task wins**. When the task is ambiguous, "extend the
@@ -132,7 +132,11 @@ product box", the location breaks the tie toward the storefront.
 3. **Assign and delegate** per the table above.
 4. **Quality**: after code changes run **`composer gate`**, the one command, which runs the
    fixers and then every check. Not `ecs-fix` or `phpstan` on their own: the gate exists so that
-   nobody has to remember the list. Hand tests to `shopware-testing:shopware-tester`, and read
+   nobody has to remember the list. Then call the Skill tool with **"sw-check"** (plugin:
+   `shopware-quality`) on the changed plugin: it reports what the gate cannot see (missing admin
+   and storefront snippets, unregistered CMS elements, removed `sw-*` components, `$tc`, unknown
+   services and parameters) in a few dozen lines. Run it yourself rather than reading raw
+   `shopware-lsp` output, and pass findings to the specialist that owns the file. Hand tests to `shopware-testing:shopware-tester`, and read
    `shopware-testing:sw-testing-standard` for what "done" means and the rule book `PLUGIN-RULES.md` for the cross-cutting decisions.
 5. **Multi-part tasks**: track with TaskCreate/TaskUpdate, then delegate one part at a time.
 
