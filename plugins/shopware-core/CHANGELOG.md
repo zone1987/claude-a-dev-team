@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0 (2026-11-30)
+
+### Added
+
+- `shopware-dev` routes `shopware-cli` work explicitly: the CLI itself to `shopware-devops`, `extension add` output
+  and validation findings to the owning domain, `project upgrade` code adaptation to `shopware-migration`.
+
 ## 2.2.1 (2026-11-30)
 
 ### Changed
