@@ -121,6 +121,16 @@ product box", the location breaks the tie toward the storefront.
 - **Writing an entity** is `shopware-data`; **reading one in a template** is `shopware-storefront`.
 - **Operating** the administration is `shopware-merchant`; **developing** against it is
   `shopware-admin`.
+- **`shopware-cli` itself** is `shopware-devops`: build, validate, package, `project create`,
+  `project dev`, `project upgrade`, account and Store upload, Docker or DDEV execution, and
+  updating the CLI. Its `extension add <generator>` scaffolds one feature into a plugin but needs
+  Shopware 6.7.13.0 or newer; the domain commands in the table stay the default, and whatever
+  either one generates is owned by the domain specialist afterwards.
+- **Validation findings** from `project validate` or `extension validate` go to the domain that
+  owns the failing file (PHPUnit and Jest to `shopware-testing`, PHPStan, ESLint and guidelines to
+  `shopware-quality`). `project validate` does not replace `composer gate`.
+- **`project upgrade`** moves the shop to a new Shopware version (`shopware-devops`);
+  adapting plugin code to that version is `shopware-migration`.
 
 ## How to work
 

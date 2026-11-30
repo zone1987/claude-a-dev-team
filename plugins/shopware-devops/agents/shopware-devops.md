@@ -1,8 +1,8 @@
 ---
 name: shopware-devops
 description: >
-  Specialist for Shopware tooling and deployment: shopware-cli (extension build/validate/zip, project commands,
-  account and store upload), Symfony Flex recipes, Shopware PaaS deployment, build and deploy hooks, CI/CD.
+  Specialist for Shopware tooling and deployment: shopware-cli (extension build/validate/package, project
+  create/dev/validate/upgrade, account and store upload), Symfony Flex recipes, Shopware PaaS deployment, build and deploy hooks, CI/CD.
   Typically delegated to by shopware-dev. Triggers: shopware-cli, extension build/validate/zip, Shopware deployment,
   Shopware PaaS, recipes, Shopware CI.
 tools: Read, Grep, Glob, Bash, Edit, Write
@@ -30,8 +30,19 @@ The rules live there and only there. This file does not repeat them, so it canno
 **Name both when you delegate.**
 
 ## Guardrails
-- **shopware-cli** is the central dev tool: `shopware-cli extension build|validate|zip`, the `project` commands,
-  `account` and store upload. Validate before every release.
+- **shopware-cli** is the central dev tool: `shopware-cli extension build|validate|package` (`zip` is deprecated),
+  the `project` commands (`dev`, `validate`, `upgrade`, `sql`, `proxy`, `sbom`), `account` and store upload.
+  Validate before every release.
+- **Prefer the CLI over hand-built workflows** (Composer, `bin/console`, Docker, npm) whenever it has a command for the
+  task, and drop to the lower level only to troubleshoot. → `sw-cli` → `AGENT-WORKFLOWS.md`
+- **Run it non-interactively and know the risk**: `-n --no-update-hint --no-ai-hint`; inspection is low risk, file
+  changes need a diff review, database and application state is higher risk, account upload or push is a remote side
+  effect that needs the user's intent. `project console` is only as safe as the command it forwards.
+- **`project create` asks, never guesses**: name, version, Docker, local domain, Elasticsearch (on by default under
+  `-n`), AMQP, deployment, CI, Git. It scaffolds only; `project dev install` installs the shop.
+- **Docker-backed projects** (DDEV included): decide host or container per command. → `sw-cli` → `DOCKER.md`
+- **The CLI version drifts**: an "Update available" notice inside DDEV means the cached image layer of
+  `.ddev/web-build/Dockerfile` still holds the old apt package; `ddev debug rebuild` rebuilds it without cache.
 - **Three artefacts belong to every release**, and all three are checked at the start of
   work on a plugin, not at the end:
   - **`LICENSE` + `composer.json`**: `proprietary`, with the end year set to the current
