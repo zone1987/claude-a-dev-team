@@ -10,7 +10,7 @@ Production-ready templates are based on **Nuxt 4 / Vue 3 / Vite / Tailwind**. Co
 4. **Render CMS** via `@shopware/cms-base` (`sw-frontends-cms`); pages/routes via `useNavigation`/`useCms`.
 
 ```bash
-npx degit shopware/frontends/templates/vue-demo-store my-shop   # or the official starter template
+npx tiged shopware/frontends/templates/vue-starter-template my-project   # vue-demo-store is deprecated
 ```
 
 Composables (`sw-composables`) and helpers (`sw-frontends-helpers`) build on top of that. Env: `SHOPWARE_ENDPOINT`

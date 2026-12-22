@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.1.0 (2026-12-22)
+
+### Added
+
+- `FRONTENDS-STACK-CHOICE`: recommends Nuxt with Vue for new storefronts, with the parts missing for React and the exceptions.
+- `FRONTENDS-CAPABILITY-MAP`: what packages, starter and Store API offer, what is missing, hard limits, own work.
+- `FRONTENDS-PROJECT-PLAYBOOK`: questions, order of work, recommendations, definition of done, Claude plugins.
+- `FRONTENDS-FIELD-NOTES`: decisions and pitfalls from a complete headless shop.
+
+### Changed
+
+- Binding rule: everything that can be set in Shopware for the storefront shows in the headless storefront exactly as set.
+- The agent is the default entry point and follows these files.
+- Package versions updated, the deprecated demo store is no longer the suggested start.
+- Session reference names the readable cookie and the httpOnly alternative.
+
 ## 2.0.1 (2026-10-14)
 
 ### Changed

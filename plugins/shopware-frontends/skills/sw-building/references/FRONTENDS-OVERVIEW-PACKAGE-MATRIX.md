@@ -12,15 +12,15 @@
 
 | npm package name | Version | Purpose | Skill |
 |---|---|---|---|
-| `@shopware/api-client` | 1.5.0 | Typed HTTP client against the Store API + Admin API | `sw-api-client-js` |
-| `@shopware/api-gen` | 1.5.0 | CLI tool: generate TypeScript types from the OpenAPI spec | `sw-api-gen-types` |
-| `@shopware/composables` | 1.11.1 | Vue 3 composables: useCart, useCheckout, useUser, useListing, … | `sw-composables` |
-| `@shopware/helpers` | 1.7.1 | Pure utility functions (prices, URLs, media, translations) | `sw-frontends-helpers` |
-| `@shopware/cms-base-layer` | 3.0.0 | Nuxt layer with Vue components for CMS sections/blocks/elements | `sw-frontends-cms` |
-| `@shopware/nuxt-module` | 1.4.4 | Nuxt module: integrate api-client + composables into Nuxt | `sw-frontends-nuxt` |
+| `@shopware/api-client` | 1.8.1 | Typed HTTP client against the Store API + Admin API | `sw-api-client-js` |
+| `@shopware/api-gen` | 1.6.1 | CLI tool: generate TypeScript types from the OpenAPI spec | `sw-api-gen-types` |
+| `@shopware/composables` | 1.15.1 | Vue 3 composables: useCart, useCheckout, useUser, useListing, … | `sw-composables` |
+| `@shopware/helpers` | 1.10.0 | Pure utility functions (prices, URLs, media, translations) | `sw-frontends-helpers` |
+| `@shopware/cms-base-layer` | 4.1.2 | Nuxt layer with Vue components for CMS sections/blocks/elements | `sw-frontends-cms` |
+| `@shopware/nuxt-module` | 1.7.0 | Nuxt module: integrate api-client + composables into Nuxt | `sw-frontends-nuxt` |
 | `eslint-config-shopware` | 1.0.0 | Shared ESLint config for the monorepo | — |
 | `tsconfig` | 0.0.0 | Shared TypeScript configuration for the monorepo | — |
-| `@shopware/unocss-design-tokens-layer` | 1.0.0 | UnoCSS design token definitions | — |
+| `@shopware/unocss-design-tokens-layer` | 1.0.3 | UnoCSS design token definitions | — |
 
 ## Architecture principles
 
@@ -92,11 +92,13 @@ Shopware instance
 
 ## Template/starter options
 
-The official demo store (Nuxt 4 + Tailwind + UnoCSS) serves as the reference implementation:
+Start from the supported starter template:
 
 ```bash
-npx degit shopware/frontends/templates/vue-demo-store my-shop
+npx tiged shopware/frontends/templates/vue-starter-template my-project
 ```
+
+`vue-demo-store` is deprecated and only a reference implementation. `templates/manifest.json` names the support level of every template.
 
 Further templates in the monorepo under `templates/`.
 
