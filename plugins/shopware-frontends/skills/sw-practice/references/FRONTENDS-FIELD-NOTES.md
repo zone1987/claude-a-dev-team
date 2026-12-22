@@ -33,6 +33,7 @@ The rule has no exempt area. It covers everything a merchant can maintain, and t
 | Area | Examples |
 |---|---|
 | System and plugin settings | registration, cart, listing, reviews, newsletter, basic information, SEO, own plugins |
+| Login and registration | every field, see the table below |
 | Sales channel | languages, currencies, countries, payment and shipping methods, domains, navigation and footer categories |
 | Master data | countries, states, salutations, currencies, taxes, units, delivery times, customer groups, number and address formats |
 | Manufacturers | name, logo, description, link |
@@ -48,7 +49,23 @@ The rule has no exempt area. It covers everything a merchant can maintain, and t
 2. Mark each as used, core only, missing or not applicable, with the file that applies it.
 3. Close every "missing" row. If a setting cannot work in a headless shop, the project owner decides, and the reason is written down and visible to the merchant. In this project the matrix had 603 settings, so plan it early.
 
-Settings that are easy to miss:
+### Login and registration
+
+Every setting of `core.loginRegistration` counts, here the complete list of 6.7.17.1. Read `loginRegistration.xml` of the installed version, it grows with updates. Apply them in every place with the same fields: registration, guest checkout, profile, address book.
+
+| Topic | Settings |
+|---|---|
+| Account or guest | `createCustomerAccountDefault`, `unusedGuestCustomerLifetime`, `allowCustomerDeletion` |
+| Personal fields | `showSalutation`, `showTitleField`, `showAccountTypeSelection`, `showPhoneNumberField`, `phoneNumberFieldRequired`, `showBirthdayField`, `birthdayFieldRequired` |
+| Address fields | `showAdditionalAddressField1`, `additionalAddressField1Required`, `showAdditionalAddressField2`, `additionalAddressField2Required`, `addressInputFieldArrangement` |
+| Password and e-mail | `passwordMinLength`, `requirePasswordConfirmation`, `requireEmailConfirmation`, `pwdRecoverUrl` |
+| Double opt-in | `doubleOptInRegistration`, `doubleOptInGuestOrder`, `doubleOptInDomain`, `doubleOptInResendInterval`, `confirmationUrl` |
+| Law and privacy | `requireDataProtectionCheckbox`, `showLegalGuaranteeNotice`, `customerIpAddressesNotAnonymously` |
+| Session | `invalidateSessionOnLogOut` |
+
+Also read `systemWideLoginRegistration.xml`, the registration form of customer groups, and the country rules below. A field that is required in the Administration is required in the form and in the check on the server. Mails must link to pages of the headless storefront.
+
+### Easy to miss
 
 - Registration: account type, title, phone, birthday, second e-mail and password field, double opt-in, privacy checkbox, order of postcode and city.
 - Country: `vatIdRequired`, `checkVatIdPattern`, `companyTax`, `postalCodeRequired`, `displayStateInRegistration`, `forceStateInRegistration`, `addressFormat`.

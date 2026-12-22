@@ -9,7 +9,7 @@ Assembling a storefront. cms-base renders Shopping Experiences without you rebui
 
 **Default stack: Nuxt with Vue.** Shopware ships composables, CMS layer, module and starter for Vue only. Read the stack choice first when the project has not started.
 
-**Binding rule: what can be set in Shopware for the storefront, the headless storefront shows exactly as set.** This covers everything without exception: settings, master data, manufacturers, images, Shopping Experiences, listings, product detail pages, checkout, account and texts. The full list is in the skill `sw-practice`, FRONTENDS-FIELD-NOTES.
+**Binding rule: what can be set in Shopware for the storefront, the headless storefront shows exactly as set.** This covers everything without exception: settings, login and registration, master data, manufacturers, images, Shopping Experiences, listings, product detail pages, checkout, account and texts. The full list is in the skill `sw-practice`, FRONTENDS-FIELD-NOTES.
 
 ## Reference map
 
