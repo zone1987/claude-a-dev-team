@@ -536,7 +536,7 @@
       "name": "shopware-frontends",
       "source": "./plugins/shopware-frontends",
       "description": "Shopware Frontends (headless): api-client and api-gen types, composables, session context, Nuxt setup, CMS rendering, i18n, B2B and deployment — 3 domain skills.",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "author": {
         "name": "zone1987",
         "url": "https://github.com/zone1987"

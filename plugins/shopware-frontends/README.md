@@ -14,6 +14,10 @@ OpenAPI schema), **`@shopware/composables`** (40+ Vue composables such as `useCa
 **features** (wishlist, broadcasting, sitemap …), **best practices/deployment** and **integrations** (Storyblok,
 payment …).
 
+For a new storefront the plugin recommends **Nuxt with Vue**, because Shopware ships composables, CMS layer, module
+and starter for Vue only. It also holds a capability map (what exists, what is
+missing, what to build), a project playbook with Claude plugin recommendations, and field notes from a complete shop.
+
 Specialist: **`shopware-frontends-dev`**. **When to use:** for custom Vue/Nuxt frontends or a PWA. The API itself
 (auth/endpoints) lives in `shopware-api`, custom Store API routes in `shopware-framework`, the classic storefront
 in `shopware-storefront`.
@@ -39,4 +43,4 @@ Part of the **[claude-a-dev-team](../../README.md)** marketplace. The knowledge 
 
 | Agent | Description |
 |---|---|
-| `shopware-frontends-dev` | Specialist for Shopware Frontends (headless/composable storefronts): `@shopware/api-client`, `@shopware/api-gen` (type generation), `@shopware/composables` (`useCart`/`useCheckout`/…), `@shopware/cms-base` (CMS rendering), `@shopware/helpers`, Vue 3 / Nux… |
+| `shopware-frontends-dev` | Default entry point and specialist for Shopware Frontends (headless/composable storefronts): `@shopware/api-client`, `@shopware/api-gen` (type generation), `@shopware/composables` (`useCart`/`useCheckout`/…), `@shopware/cms-base` (CMS rendering), `@shopware/helpers`, Vue 3 / Nux… |
