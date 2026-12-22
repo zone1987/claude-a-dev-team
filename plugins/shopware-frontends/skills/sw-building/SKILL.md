@@ -9,6 +9,8 @@ Assembling a storefront. cms-base renders Shopping Experiences without you rebui
 
 **Default stack: Nuxt with Vue.** Shopware ships composables, CMS layer, module and starter for Vue only. Read the stack choice first when the project has not started.
 
+**Binding rule: what can be set in Shopware for the storefront, the headless storefront shows exactly as set.** This covers system and plugin settings, sales channel, Shopping Experiences and entity fields. The settings matrix is in the skill `sw-practice`, FRONTENDS-FIELD-NOTES.
+
 ## Reference map
 
 - **[FRONTENDS-STACK-CHOICE.md](references/FRONTENDS-STACK-CHOICE.md)**: Vue or React, what each one lacks, when React is justified, when headless is wrong, session model.

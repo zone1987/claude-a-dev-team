@@ -53,7 +53,7 @@ Accessibility, translation and tests belong to every step, not to the end.
 
 - Works at 320 px, tablet and desktop, with keyboard only and at 400 % zoom.
 - Every visible text comes from Shopware in every language.
-- The related settings of the Administration were switched and had an effect.
+- Every related setting of the Administration was switched, and the storefront showed it exactly as set. No setting is left without effect.
 - A change in the Administration appears without a deployment.
 - Loading, empty, error and maintenance state exist.
 - No violation of the Content Security Policy in the console.

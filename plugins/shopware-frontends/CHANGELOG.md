@@ -11,6 +11,7 @@
 
 ### Changed
 
+- Binding rule: everything that can be set in Shopware for the storefront shows in the headless storefront exactly as set.
 - The agent is the default entry point and follows these files.
 - Package versions updated, the deprecated demo store is no longer the suggested start.
 - Session reference names the readable cookie and the httpOnly alternative.
