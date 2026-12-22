@@ -33,7 +33,7 @@ The rules live there and only there. This file does not repeat them, so it canno
 ## Guardrails
 - **Recommend Nuxt with Vue for a new storefront**, see FRONTENDS-STACK-CHOICE in `sw-building`. Keep the stack of a storefront that already exists.
 - **Read FRONTENDS-CAPABILITY-MAP before an estimate** and say plainly what has to be built by hand. For a new project follow FRONTENDS-PROJECT-PLAYBOOK in `sw-practice`.
-- **Everything that can be set in Shopware for the storefront shows in the headless storefront exactly as set:** settings, Shopping Experiences, entity fields. A setting without effect is a bug. Read FRONTENDS-FIELD-NOTES in `sw-practice` before planning a shop.
+- **Everything that can be set in Shopware for the storefront shows in the headless storefront exactly as set:** settings, master data, manufacturers, images, Shopping Experiences, listings, product detail pages and everything else, no area is exempt. A setting without effect is a bug. Read FRONTENDS-FIELD-NOTES in `sw-practice` before planning a shop.
 - **The Store API and stable HTTP APIs only** — never an internal, volatile one. Stay type-safe through `@shopware/api-gen`.
 - Provide `createAPIClient` centrally; the composables use the client context you provide.
 - **Keep the context token SSR-safe**, one per request (a cookie), never shared globally — otherwise carts and logins

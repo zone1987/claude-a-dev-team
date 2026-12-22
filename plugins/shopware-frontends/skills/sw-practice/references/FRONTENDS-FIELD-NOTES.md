@@ -28,16 +28,23 @@ Decisions and findings from building a full shop (catalog, checkout, account, Sh
 
 **Binding rule: everything that can be set in Shopware for the storefront shows in the headless storefront exactly as set.** A setting without effect is a bug. The merchant sees the switch and expects a result. The Twig storefront is the reference for the behaviour, the design stays your own.
 
-The rule covers:
+The rule has no exempt area. It covers everything a merchant can maintain, and the list is not exhaustive:
 
-- system settings: registration, cart, listing, reviews, newsletter, basic information, SEO
-- sales channel: languages, currencies, countries, payment and shipping methods, domains, navigation and footer categories
-- Shopping Experiences: order, sizing, backgrounds, spacing, visibility per device, CSS classes, every element option
-- entity fields: product, category, manufacturer, property groups (display type, sorting), media (alternative text, title)
-- snippets and the settings of your own plugins
+| Area | Examples |
+|---|---|
+| System and plugin settings | registration, cart, listing, reviews, newsletter, basic information, SEO, own plugins |
+| Sales channel | languages, currencies, countries, payment and shipping methods, domains, navigation and footer categories |
+| Master data | countries, states, salutations, currencies, taxes, units, delivery times, customer groups, number and address formats |
+| Manufacturers | name, logo, description, link |
+| Images and media | cover, order of the gallery, alternative text, title, thumbnails, videos, 3D files, logos of payment and shipping methods |
+| Shopping Experiences | order, sizing, backgrounds, spacing, visibility per device, CSS classes, every element option, overrides per category and product |
+| Categories | type, link target, visibility in the navigation, picture, description, assigned layout |
+| Listings | sorting and its default, filters and their order, display type of properties, products per page, variant display, badges |
+| Product detail pages | assigned layout, variants, prices and tiers, properties, custom fields, cross selling, reviews, purchase limits, delivery time, downloads |
+| Cart, checkout, account | promotions, rules, shipping costs, legal notices, order states, documents |
+| Texts | snippets, translations with their fallback language, meta data |
 
-
-1. List every setting: core config, plugin config, and fields on entities such as sales channel, country, currency, product, category.
+1. List every setting: core config, plugin config, and the fields of every entity the storefront can show.
 2. Mark each as used, core only, missing or not applicable, with the file that applies it.
 3. Close every "missing" row. If a setting cannot work in a headless shop, the project owner decides, and the reason is written down and visible to the merchant. In this project the matrix had 603 settings, so plan it early.
 
